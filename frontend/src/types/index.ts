@@ -1,90 +1,125 @@
-// User & Auth Types
+// API Types for Roots & Routes
+
+// User Types
 export interface User {
   id: string;
   email: string;
   name: string;
   role: 'USER' | 'ADMIN' | 'PARTNER';
   avatar?: string;
-  createdAt: Date;
+  phone?: string;
+  bio?: string;
+  verified: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface AuthState {
-  user: User | null;
-  token: string | null;
-  isAuthenticated: boolean;
-  isLoading: boolean;
+export interface AuthResponse {
+  user: User;
+  token: string;
 }
 
-// Stay & Accommodation Types
+export interface LoginParams {
+  email: string;
+  password: string;
+}
+
+export interface RegisterParams {
+  name: string;
+  email: string;
+  password: string;
+}
+
+// Stay Types
 export interface Stay {
   id: string;
   title: string;
   description: string;
   country: string;
   city: string;
+  address: string;
   pricePerDay: number;
   currency: string;
   images: string[];
   rating: number;
   reviewCount: number;
   amenities: string[];
-  hostId: string;
-  hostName: string;
-  hostAvatar?: string;
-  available: boolean;
   maxGuests: number;
   bedrooms: number;
   bathrooms: number;
-  type: 'apartment' | 'house' | 'villa' | 'cabin' | 'cottage';
+  stayType: 'APARTMENT' | 'HOUSE' | 'VILLA' | 'CABIN' | 'COTTAGE' | 'RESORT' | 'HOSTEL';
+  available: boolean;
+  featured: boolean;
+  latitude?: number;
+  longitude?: number;
+  hostId: string;
+  host?: User;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface StayBooking {
-  stayId: string;
-  checkIn: Date;
-  checkOut: Date;
-  guests: number;
-  totalPrice: number;
+export interface StaySearchParams {
+  query?: string;
+  country?: string;
+  city?: string;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  amenities?: string[];
+  stayType?: string;
 }
 
-// Student Housing Types
+// Student Host Types
 export interface StudentHost {
   id: string;
   hostName: string;
-  hostAvatar?: string;
+  description: string;
   country: string;
   city: string;
+  university?: string;
   monthlyRate: number;
   currency: string;
-  university?: string;
-  description: string;
+  roomType: 'SHARED' | 'PRIVATE' | 'STUDIO';
   amenities: string[];
-  rating: number;
-  reviews: number;
   available: boolean;
-  moveInDate: Date;
+  moveInDate: string;
   duration: string;
-  roomType: 'shared' | 'private' | 'studio';
+  rating: number;
+  reviewCount: number;
+  images: string[];
+  hostId: string;
+  host?: User;
+  createdAt: string;
+  updatedAt: string;
 }
 
-// Guide & Tour Types
+// Guide Types
 export interface Guide {
   id: string;
   name: string;
-  avatar?: string;
+  bio: string;
   country: string;
   city: string;
   languages: string[];
+  specialties: string[];
   ratePerDay: number;
   currency: string;
   rating: number;
-  reviews: number;
-  bio: string;
-  specialties: string[];
-  available: boolean;
+  reviewCount: number;
   verified: boolean;
+  available: boolean;
+  avatar?: string;
   yearsExperience: number;
+  toursCompleted: number;
+  userId: string;
+  user?: User;
+  createdAt: string;
+  updatedAt: string;
 }
 
+// Tour Types
 export interface Tour {
   id: string;
   title: string;
@@ -96,39 +131,52 @@ export interface Tour {
   currency: string;
   images: string[];
   rating: number;
-  reviews: number;
+  reviewCount: number;
   maxParticipants: number;
   included: string[];
   excluded: string[];
-  guideId: string;
-  guideName: string;
+  itinerary?: ItineraryItem[];
   available: boolean;
+  featured: boolean;
+  guideId: string;
+  guide?: Guide;
+  hostId: string;
+  host?: User;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ItineraryItem {
+  time: string;
+  title: string;
+  description: string;
+  duration?: string;
 }
 
 // Flight Types
-export interface FlightSearch {
+export interface FlightSearchParams {
   from: string;
   to: string;
-  departureDate: Date;
-  returnDate?: Date;
+  departureDate: string;
+  returnDate?: string;
   passengers: number;
-  cabinClass: 'economy' | 'business' | 'first';
-  tripType: 'roundtrip' | 'oneway';
+  cabinClass: 'ECONOMY' | 'BUSINESS' | 'FIRST';
+  tripType: 'ROUNDTRIP' | 'ONEWAY';
 }
 
 export interface Flight {
   id: string;
   airline: string;
-  airlineLogo: string;
+  airlineLogo?: string;
   flightNumber: string;
   from: string;
-  fromAirport: string;
+  fromCity: string;
   to: string;
-  toAirport: string;
+  toCity: string;
   departureTime: string;
   arrivalTime: string;
   duration: string;
-  stops: number;
+  stops: string;
   price: number;
   currency: string;
   cabinClass: string;
@@ -138,64 +186,122 @@ export interface Flight {
 export interface FlightBooking {
   id: string;
   userId: string;
-  flightId: string;
+  from: string;
+  fromAirport: string;
+  to: string;
+  toAirport: string;
+  departureDate: string;
+  returnDate?: string;
   passengers: Passenger[];
-  status: 'pending' | 'confirmed' | 'cancelled';
-  totalPrice: number;
+  cabinClass: string;
+  airline: string;
+  flightNumber: string;
   bookingReference: string;
-  createdAt: Date;
+  status: 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
+  totalPrice: number;
+  currency: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Passenger {
   firstName: string;
   lastName: string;
-  email: string;
-  phone: string;
-  dateOfBirth: Date;
+  dateOfBirth: string;
   passportNumber?: string;
   nationality?: string;
+}
+
+// Booking Types
+export interface Booking {
+  id: string;
+  type: 'STAY' | 'TOUR' | 'FLIGHT' | 'GUIDE';
+  status: 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
+  checkIn?: string;
+  checkOut?: string;
+  guests: number;
+  totalPrice: number;
+  currency: string;
+  specialRequests?: string;
+  userId: string;
+  user?: User;
+  stayId?: string;
+  stay?: Stay;
+  studentHostId?: string;
+  studentHost?: StudentHost;
+  tourId?: string;
+  tour?: Tour;
+  guideId?: string;
+  guide?: Guide;
+  flightId?: string;
+  flight?: FlightBooking;
+  payment?: Payment;
+  review?: Review;
+  createdAt: string;
+  updatedAt: string;
 }
 
 // Payment Types
 export interface Payment {
   id: string;
-  userId: string;
   amount: number;
   currency: string;
-  status: 'pending' | 'processing' | 'completed' | 'failed' | 'refunded';
-  type: 'stay' | 'tour' | 'flight' | 'guide';
-  bookingId: string;
+  status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED' | 'REFUNDED' | 'CANCELLED';
+  type: 'STAY' | 'TOUR' | 'FLIGHT' | 'GUIDE' | 'SERVICE_FEE';
   stripePaymentId?: string;
-  createdAt: Date;
+  stripeSessionId?: string;
+  description?: string;
+  userId: string;
+  bookingId?: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
-// Dashboard & Analytics Types
-export interface DashboardStats {
+// Review Types
+export interface Review {
+  id: string;
+  rating: number;
+  title?: string;
+  content: string;
+  images: string[];
+  userId: string;
+  user?: User;
+  stayId?: string;
+  studentHostId?: string;
+  guideId?: string;
+  tourId?: string;
+  bookingId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Waitlist Types
+export interface WaitlistEntry {
+  id: string;
+  email: string;
+  name: string;
+  interests: string[];
+  source?: string;
+  createdAt: string;
+}
+
+// Analytics Types
+export interface Analytics {
+  id: string;
+  date: string;
+  totalUsers: number;
+  newUsers: number;
   totalBookings: number;
   totalRevenue: number;
-  activeStays: number;
-  activeGuides: number;
-  pendingPayments: number;
-  newUsersThisMonth: number;
-}
-
-export interface Booking {
-  id: string;
-  type: 'stay' | 'tour' | 'flight' | 'guide';
-  title: string;
-  status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
-  date: Date;
-  amount: number;
-  currency: string;
-  image?: string;
+  pageViews: number;
 }
 
 // API Response Types
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;
-  error?: string;
   message?: string;
+  error?: string;
 }
 
 export interface PaginatedResponse<T> {
@@ -207,27 +313,46 @@ export interface PaginatedResponse<T> {
 }
 
 // Form Types
-export interface LoginForm {
-  email: string;
-  password: string;
+export interface StayBookingForm {
+  stayId: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  specialRequests?: string;
 }
 
-export interface RegisterForm {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-  role?: 'USER' | 'PARTNER';
+export interface TourBookingForm {
+  tourId: string;
+  date: string;
+  participants: number;
+  specialRequests?: string;
 }
 
-export interface SearchFilters {
-  location?: string;
-  checkIn?: Date;
-  checkOut?: Date;
-  guests?: number;
-  minPrice?: number;
-  maxPrice?: number;
-  rating?: number;
-  amenities?: string[];
+export interface GuideBookingForm {
+  guideId: string;
+  date: string;
+  duration: number;
+  participants: number;
+  specialRequests?: string;
+}
+
+export interface FlightBookingForm {
+  from: string;
+  fromAirport: string;
+  to: string;
+  toAirport: string;
+  departureDate: string;
+  returnDate?: string;
+  passengers: Passenger[];
+  cabinClass: string;
+  tripType: 'ROUNDTRIP' | 'ONEWAY';
+}
+
+// Error Types
+export interface ApiError {
+  success: false;
+  error: string;
+  message?: string;
+  statusCode: number;
 }
 

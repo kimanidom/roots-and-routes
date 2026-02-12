@@ -1,55 +1,47 @@
+# Fix All Project Errors - TODO List
 
-# Code Fixes TODO List - COMPLETED
+## Backend Fixes
 
-## Backend Fixes ✅
+### 1. Fix server.ts - Remove Duplicate Route Imports
+- **File:** `backend/src/server.ts`
+- **Issue:** Duplicate imports and app.use statements (repeated 3 times)
+- **Fix:** Remove duplicate route imports and app.use calls
 
-### 1. Fix auth.routes.ts - JWT Type Issue ✅
-- Fixed jwt.sign() type mismatch by using TOKEN_EXPIRES_IN constant
+### 2. Fix env.ts - ParseInt Error Handling
+- **File:** `backend/src/config/env.ts`
+- **Issue:** parseInt with potentially empty string for SMTP_PORT
+- **Fix:** Add proper validation before parseInt
 
-### 2. Fix next.config.js - CommonJS/ESM Conflict ✅
-- Converted module.exports to ESM export syntax
+### 3. Fix auth.routes.ts - Missing bcryptjs Import
+- **File:** `backend/src/modules/auth/auth.routes.ts`
+- **Issue:** Uses bcrypt but import not found in the file
+- **Fix:** Add missing bcrypt import
 
-## Frontend Fixes ✅
+## Frontend Fixes
 
-### 3. Fix Navbar.tsx - Unused Import ✅
-- Removed duplicate UsersIcon import
+### 4. Fix globals.css - Create Missing File
+- **File:** `frontend/src/app/globals.css`
+- **Issue:** File not found
+- **Fix:** Create globals.css with Tailwind directives and custom styles
 
-### 4. Fix api.ts - Unused Import ✅
-- Removed unused next/navigation import
+### 5. Fix tailwind.config.ts - Color Theme Issues
+- **File:** `frontend/tailwind.config.ts`
+- **Issue:** Colors defined but not accessible as primary-600
+- **Fix:** Fix color theme configuration
 
-### 5. Fix FlightsPage.tsx - Date Input Issue ✅
-- Added getMinDate() helper function
-- Added min attribute to prevent past dates
-- Added accessibility labels
+### 6. Fix Button.tsx - Variant Color References
+- **File:** `frontend/src/components/ui/Button.tsx`
+- **Issue:** Uses `bg-primary-600` but theme uses `primary` object
+- **Fix:** Update to use correct color tokens
 
-### 6. Fix globals.css - Scrollbar Syntax ✅
-- Fixed custom scrollbar @apply directives
-- Replaced with direct CSS values
-
-### 7. Fix Login Page - Missing API Call ✅
-- Connected form to actual API endpoint
-- Added proper error handling
-- Added typed interfaces
-
-### 8. Fix Register Page - Missing API Call ✅
-- Connected form to actual API endpoint
-- Added proper error handling
-- Added typed interfaces
-
----
-
-## Summary of Changes
-
-### Backend:
-- `backend/src/modules/auth/auth.routes.ts` - Fixed JWT type issue with constant
-- `frontend/next.config.js` - Changed to ESM export
-
-### Frontend:
-- `frontend/src/components/layout/Navbar.tsx` - Removed unused import
-- `frontend/src/services/api.ts` - Removed unused import
-- `frontend/src/app/flights/page.tsx` - Fixed date inputs with min attribute
-- `frontend/src/app/globals.css` - Fixed scrollbar CSS
-- `frontend/src/app/auth/login/page.tsx` - Connected to real API
-- `frontend/src/app/auth/register/page.tsx` - Connected to real API
-
+## Progress
+- [x] Backend: Fix server.ts duplicate routes
+- [x] Backend: Fix env.ts parseInt error
+- [x] Backend: Fix auth.routes.ts missing import
+- [x] Frontend: Create globals.css
+- [x] Frontend: Fix tailwind.config.ts colors
+- [x] Frontend: Fix Button.tsx color references
+- [x] Frontend: Fix Card.tsx color references
+- [x] Frontend: Fix Input.tsx color references
+- [x] Frontend: Fix page.tsx color references
 

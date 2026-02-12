@@ -45,8 +45,8 @@ const HeroSection = () => {
 
       {/* Animated Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-green-500/20 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }} />
       </div>
 
       {/* Content */}
@@ -54,7 +54,7 @@ const HeroSection = () => {
         <div className="text-center">
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8 animate-fade-in">
-            <Globe className="w-4 h-4 text-primary-400" />
+            <Globe className="w-4 h-4 text-green-400" />
             <span className="text-white/90 text-sm font-medium">
               Explore 190+ Countries Worldwide
             </span>
@@ -64,11 +64,11 @@ const HeroSection = () => {
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 animate-slide-up">
             Discover Your Next{' '}
             <span className="relative">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-secondary-400">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-purple-400">
                 Adventure
               </span>
               <svg
-                className="absolute -bottom-2 left-0 w-full h-3 text-primary-500"
+                className="absolute -bottom-2 left-0 w-full h-3 text-green-500"
                 viewBox="0 0 200 12"
                 preserveAspectRatio="none"
               >
@@ -99,7 +99,7 @@ const HeroSection = () => {
                     placeholder="Where do you want to go?"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-primary-500 text-gray-900 placeholder-gray-400"
+                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-green-500 text-gray-900 placeholder-gray-400"
                   />
                 </div>
                 <div className="hidden md:block w-px bg-gray-200" />
@@ -108,13 +108,13 @@ const HeroSection = () => {
                   <input
                     type="text"
                     placeholder="Add dates"
-                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-primary-500 text-gray-900 placeholder-gray-400"
+                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-green-500 text-gray-900 placeholder-gray-400"
                   />
                 </div>
                 <div className="hidden md:block w-px bg-gray-200" />
                 <div className="relative">
                   <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <select className="w-full md:w-40 pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-primary-500 text-gray-900 appearance-none cursor-pointer">
+                  <select className="w-full md:w-40 pl-12 pr-4 py-4 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-green-500 text-gray-900 appearance-none cursor-pointer">
                     <option>2 Guests</option>
                     <option>1 Guest</option>
                     <option>3 Guests</option>
@@ -203,12 +203,12 @@ const ServicesSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+          <span className="text-green-600 font-semibold text-sm uppercase tracking-wider">
             Our Services
           </span>
           <h2 className="mt-4 text-4xl md:text-5xl font-bold text-gray-900">
             Everything You Need to
-            <span className="block text-primary-600">Travel the World</span>
+            <span className="block text-green-600">Travel the World</span>
           </h2>
           <p className="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
             From planning to booking and experiencing, we have all your travel needs covered
@@ -217,7 +217,7 @@ const ServicesSection = () => {
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
+          {services.map((service) => {
             const Icon = service.icon;
             return (
               <Link key={service.title} href={service.href}>
@@ -229,11 +229,11 @@ const ServicesSection = () => {
                   <div className={`w-16 h-16 ${service.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     <Icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-green-600 transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-gray-600">{service.description}</p>
-                  <div className="mt-6 flex items-center text-primary-600 font-medium group-hover:translate-x-2 transition-transform">
+                  <div className="mt-6 flex items-center text-green-600 font-medium group-hover:translate-x-2 transition-transform">
                     <span>Explore</span>
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </div>
@@ -306,7 +306,7 @@ const DestinationsSection = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
           <div>
-            <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+            <span className="text-green-600 font-semibold text-sm uppercase tracking-wider">
               Popular Destinations
             </span>
             <h2 className="mt-4 text-4xl md:text-5xl font-bold text-gray-900">
@@ -315,7 +315,7 @@ const DestinationsSection = () => {
           </div>
           <Link
             href="/destinations"
-            className="mt-6 md:mt-0 inline-flex items-center text-primary-600 font-medium hover:translate-x-2 transition-transform"
+            className="mt-6 md:mt-0 inline-flex items-center text-green-600 font-medium hover:translate-x-2 transition-transform"
           >
             View All Destinations
             <ArrowRight className="w-4 h-4 ml-2" />
@@ -353,12 +353,12 @@ const DestinationsSection = () => {
                 <div className="p-5 flex items-center justify-between bg-white">
                   <div>
                     <p className="text-sm text-gray-500">{destination.tours} tours available</p>
-                    <p className="text-xl font-bold text-primary-600">
+                    <p className="text-xl font-bold text-green-600">
                       Starting at {destination.price}
                     </p>
                   </div>
-                  <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center group-hover:bg-primary-600 transition-colors">
-                    <ArrowRight className="w-5 h-5 text-primary-600 group-hover:text-white" />
+                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center group-hover:bg-green-600 transition-colors">
+                    <ArrowRight className="w-5 h-5 text-green-600 group-hover:text-white" />
                   </div>
                 </div>
               </Card>
@@ -401,12 +401,12 @@ const FeaturesSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content */}
           <div>
-            <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+            <span className="text-green-600 font-semibold text-sm uppercase tracking-wider">
               Why Choose Us
             </span>
             <h2 className="mt-4 text-4xl md:text-5xl font-bold text-gray-900">
               Travel with Confidence
-              <span className="block text-primary-600">and Peace of Mind</span>
+              <span className="block text-green-600">and Peace of Mind</span>
             </h2>
             <p className="mt-6 text-xl text-gray-600">
               We\'ve helped millions of travelers discover the world\'s most incredible places.
@@ -418,8 +418,8 @@ const FeaturesSection = () => {
                 const Icon = feature.icon;
                 return (
                   <div key={feature.title} className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-6 h-6 text-primary-600" />
+                    <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-6 h-6 text-green-600" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900 mb-1">
@@ -478,8 +478,8 @@ const FeaturesSection = () => {
             {/* Floating Badge */}
             <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6">
               <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center">
-                  <Award className="w-7 h-7 text-primary-600" />
+                <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
+                  <Award className="w-7 h-7 text-green-600" />
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-gray-900">15+</div>
@@ -525,12 +525,12 @@ const TestimonialsSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-primary-600 font-semibold text-sm uppercase tracking-wider">
+          <span className="text-green-600 font-semibold text-sm uppercase tracking-wider">
             Testimonials
           </span>
           <h2 className="mt-4 text-4xl md:text-5xl font-bold text-gray-900">
             Loved by Travelers
-            <span className="block text-primary-600">Worldwide</span>
+            <span className="block text-green-600">Worldwide</span>
           </h2>
         </div>
 
@@ -538,7 +538,7 @@ const TestimonialsSection = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {testimonials.map((testimonial) => (
             <Card key={testimonial.name} padding="lg" className="relative">
-              <Quote className="absolute top-6 right-6 w-10 h-10 text-primary-100" />
+              <Quote className="absolute top-6 right-6 w-10 h-10 text-green-100" />
               <div className="flex items-center space-x-4 mb-6">
                 <img
                   src={testimonial.avatar}
@@ -567,19 +567,19 @@ const TestimonialsSection = () => {
 // CTA Section
 const CTASection = () => {
   return (
-    <section className="py-24 bg-primary-600">
+    <section className="py-24 bg-green-600">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
           Ready to Start Your Adventure?
         </h2>
-        <p className="text-xl text-primary-100 mb-10">
+        <p className="text-xl text-green-100 mb-10">
           Join thousands of happy travelers and discover your next unforgettable experience
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/auth/register">
             <Button
               size="lg"
-              className="bg-white text-primary-600 hover:bg-gray-100 shadow-xl"
+              className="bg-white text-green-600 hover:bg-gray-100 shadow-xl"
             >
               Create Free Account
               <ArrowRight className="w-5 h-5 ml-2" />
@@ -607,7 +607,7 @@ const CTASection = () => {
             return (
               <div
                 key={badge.label}
-                className="flex items-center space-x-2 text-primary-100"
+                className="flex items-center space-x-2 text-green-100"
               >
                 <Icon className="w-5 h-5" />
                 <span>{badge.label}</span>

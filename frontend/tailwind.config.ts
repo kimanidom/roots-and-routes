@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand Colors
+        // Primary - Green colors for travel/nature theme
         primary: {
           50: '#f0fdf4',
           100: '#dcfce7',
@@ -23,6 +23,7 @@ const config: Config = {
           900: '#14532d',
           950: '#052e16',
         },
+        // Secondary - Purple for accent
         secondary: {
           50: '#faf5ff',
           100: '#f3e8ff',
@@ -36,6 +37,7 @@ const config: Config = {
           900: '#581c87',
           950: '#3b0764',
         },
+        // Earth tones
         earth: {
           50: '#faf5f0',
           100: '#f5ebe1',
@@ -49,6 +51,7 @@ const config: Config = {
           900: '#61392d',
           950: '#341c15',
         },
+        // Sand colors
         sand: {
           50: '#fdfcfb',
           100: '#fbf8f3',
@@ -62,6 +65,17 @@ const config: Config = {
           900: '#87664f',
           950: '#483526',
         },
+        // Semantic colors for borders, inputs, etc.
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],

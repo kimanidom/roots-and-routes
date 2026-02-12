@@ -81,14 +81,14 @@ export default function LoginPage() {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 mb-8">
             <div className="relative">
-              <Globe className="w-10 h-10 text-primary-600" />
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-secondary-500 rounded-full flex items-center justify-center">
+              <Globe className="w-10 h-10 text-green-600" />
+              <div className="absolute -top-1 -right-1 w-4 h-4 bg-purple-500 rounded-full flex items-center justify-center">
                 <Map className="w-2.5 h-2.5 text-white" />
               </div>
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold text-gray-900">ROOTS</span>
-              <span className="text-xs font-medium text-primary-600 uppercase tracking-wider">
+              <span className="text-xs font-medium text-green-600 uppercase tracking-wider">
                 & ROUTES
               </span>
             </div>
